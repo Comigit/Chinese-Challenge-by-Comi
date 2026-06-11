@@ -1,0 +1,723 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Chinese Challenge </title>
+
+<style>
+body{
+
+margin:0;
+
+font-family:Arial;
+
+color:white;
+
+/* 蓝色渐变 */
+
+background:
+linear-gradient(
+180deg,
+#0f172a,
+#163c72,
+#2d5ea8
+);
+
+background-attachment:fixed;
+
+}
+
+/* 整体 */
+
+#app{
+
+height:100vh;
+
+padding:22px;
+
+box-sizing:border-box;
+
+display:flex;
+
+flex-direction:column;
+
+justify-content:space-between;
+
+align-items:center;
+
+}
+
+/* LEVEL */
+
+#levelBox{
+
+width:100%;
+
+font-size:16px;
+
+opacity:.85;
+
+letter-spacing:1px;
+
+}
+
+/* 时间 */
+
+#timeBox{
+
+font-size:58px;
+
+font-weight:900;
+
+}
+
+/* 题目 */
+
+#question{
+
+width:100%;
+
+min-height:120px;
+
+padding:24px;
+
+box-sizing:border-box;
+
+border-radius:28px;
+
+display:flex;
+
+justify-content:center;
+
+align-items:center;
+
+text-align:center;
+
+font-size:34px;
+
+background:
+
+rgba(255,255,255,.08);
+
+backdrop-filter:
+
+blur(18px);
+
+border:
+
+1px solid rgba(255,255,255,.12);
+
+}
+
+/* 按钮区 */
+
+#buttons{
+
+width:100%;
+
+display:flex;
+
+flex-direction:column;
+
+gap:14px;
+
+}
+
+/* 默认按钮 */
+
+button{
+
+padding:18px;
+
+font-size:20px;
+
+font-weight:600;
+
+border:none;
+
+border-radius:18px;
+
+color:white;
+
+transition:.15s;
+
+}
+
+/* 点击反馈 */
+
+button:active{
+
+transform:scale(.97);
+
+}
+
+/* START */
+
+.start{
+
+background:
+
+linear-gradient(
+90deg,
+#38bdf8,
+#2563eb
+);
+
+}
+
+/* 普通选项 */
+
+#buttons button{
+
+background:
+
+rgba(255,255,255,.12);
+
+border:
+
+1px solid rgba(255,255,255,.1);
+
+}
+
+/* 鼠标悬浮（电脑） */
+
+#buttons button:hover{
+
+background:
+
+rgba(255,255,255,.2);
+
+}
+</style>
+
+</head>
+
+<body>
+
+<div id="app">
+
+<div id="levelBox">
+
+LEVEL
+<span id="level">0</span>/15
+
+</div>
+
+<div id="timeBox">
+
+<span id="time">0.00</span>s
+
+</div>
+
+<div id="question">
+
+💁🏻‍♀️Chinese Challenge by Comi🙋🏻‍♀️
+
+</div>
+
+<div id="buttons">
+
+<button class="start" onclick="startGame()">
+
+START
+
+</button>
+
+</div>
+
+</div>
+
+<script>
+
+let level=0;
+
+let timer=null;
+
+let startTime=0;
+
+let state="menu";
+
+let locked=false;
+
+
+
+function updateTime(){
+
+if(state!=="playing") return;
+
+document.getElementById("time").innerText=
+
+((Date.now()-startTime)/1000).toFixed(2);
+
+}
+
+
+
+function startGame(){
+
+level=0;
+
+locked=false;
+
+state="playing";
+
+document.getElementById("time").innerText="0.00";
+
+startTime=Date.now();
+
+clearInterval(timer);
+
+timer=setInterval(updateTime,50);
+
+next();
+
+}
+
+
+
+function setQ(text){
+
+document.getElementById("question").innerText=text;
+
+}
+
+
+
+function clearButtons(){
+
+document.getElementById("buttons").innerHTML="";
+
+}
+
+
+
+function addButton(text,action){
+
+let b=document.createElement("button");
+
+b.innerText=text;
+
+b.onclick=action;
+
+document.getElementById("buttons").appendChild(b);
+
+}
+
+
+
+function question(title,answers,right){
+
+setQ(title);
+
+answers.forEach(function(a){
+
+addButton(
+
+a,
+
+function(){
+
+if(a!==right){
+
+fail();
+
+return;
+
+}
+
+
+
+if(level===15){
+
+win();
+
+}else{
+
+next();
+
+}
+
+}
+
+);
+
+});
+
+}
+
+
+
+function next(){
+
+if(state!=="playing") return;
+
+if(locked) return;
+
+level++;
+
+document.getElementById("level").innerText=level;
+
+clearButtons();
+
+
+
+switch(level){
+
+case 1:
+
+question(
+
+"🚪门 = ?",
+
+["door","fire","water"],
+
+"door"
+
+);
+
+break;
+
+
+
+case 2:
+
+question(
+
+"🍎apple = ?",
+
+["苹果","香蕉","西瓜"],
+
+"苹果"
+
+);
+
+break;
+
+
+
+case 3:
+
+question(
+
+"🟢绿色 = ?",
+
+["red","green","blue"],
+
+"green"
+
+);
+
+break;
+
+
+
+case 4:
+
+question(
+
+"🍎苹果 = ?",
+
+["banana","apple","watermelon"],
+
+"apple"
+
+);
+
+break;
+
+
+
+case 5:
+
+question(
+
+"👈左 = ?",
+
+["left","right"],
+
+"left"
+
+);
+
+break;
+
+
+
+case 6:
+
+question(
+
+"😊thank you = ?",
+
+["谢谢","你好","再见"],
+
+"谢谢"
+
+);
+
+break;
+
+
+
+case 7:
+
+question(
+
+"🧏click = ?",
+
+["点","跑","跳"],
+
+"点"
+
+);
+
+break;
+
+
+
+case 8:
+
+question(
+
+"👋你好 = ?",
+
+["hello","bye","thanks"],
+
+"hello"
+
+);
+
+break;
+
+
+
+case 9:
+
+question(
+
+"🚄快 = ?",
+
+["slow","fast","big"],
+
+"fast"
+
+);
+
+break;
+
+
+
+case 10:
+
+question(
+
+"🍌香蕉 = ?",
+
+["apple","banana","watermelon"],
+
+"banana"
+
+);
+
+break;
+
+
+
+case 11:
+
+question(
+
+"💧水 = ?",
+
+["fire","water","earth"],
+
+"water"
+
+);
+
+break;
+
+
+
+case 12:
+
+question(
+
+"🔥fire = ?",
+
+["火","水","土"],
+
+"火"
+
+);
+
+break;
+
+
+
+case 13:
+
+question(
+
+"🍎水果🍊 = ?",
+
+["fruit","food","drink"],
+
+"fruit"
+
+);
+
+break;
+
+
+
+case 14:
+
+question(
+
+"📖book = ?",
+
+["书","水","火"],
+
+"书"
+
+);
+
+break;
+
+
+
+case 15:
+
+question(
+
+"🍔food = ?",
+
+["水果","食物","水"],
+
+"食物"
+
+);
+
+break;
+
+}
+
+}
+
+
+
+function fail(){
+
+locked=true;
+
+state="end";
+
+clearInterval(timer);
+
+timer=null;
+
+
+
+setQ(
+
+"🤦🏻‍♀️FAILED🤯"
+
+);
+
+
+
+clearButtons();
+
+
+
+addButton(
+
+"TRY AGAIN",
+
+startGame
+
+);
+
+}
+
+
+
+function win(){
+
+locked=true;
+
+state="end";
+
+
+
+clearInterval(timer);
+
+timer=null;
+
+
+
+let finalTime=
+
+((Date.now()-startTime)/1000)
+
+.toFixed(2);
+
+
+
+document.getElementById("time").innerText=
+
+finalTime;
+
+
+
+setQ(
+
+"🎉 CHALLENGE COMPLETED!🙋🏻‍♀️"
+
+);
+
+
+
+clearButtons();
+
+
+
+addButton(
+
+"⏱ "+finalTime+"s",
+
+function(){}
+
+);
+
+
+
+addButton(
+
+"👏 Amazing!🌟",
+
+function(){}
+
+);
+
+
+
+addButton(
+
+"PLAY AGAIN",
+
+startGame
+
+);
+
+}
+
+
+
+</script>
+
+</body>
+
+</html>
